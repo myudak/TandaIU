@@ -70,7 +70,8 @@
     "seed:emulator": "set EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true&& set EXPO_PUBLIC_FIREBASE_PROJECT_ID=demo-tandaiu-rules&& set EXPO_PUBLIC_FIREBASE_EMULATOR_HOST=127.0.0.1&& node --env-file=.env.development.local scripts/seed-firebase-emulator.cjs",
     "start:emulator": "set EXPO_PUBLIC_FIREBASE_PROJECT_ID=demo-tandaiu-rules&& set EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true&& set EXPO_PUBLIC_FIREBASE_EMULATOR_HOST=127.0.0.1&& expo start --go --lan",
     "start:web:emulator": "set EXPO_PUBLIC_FIREBASE_PROJECT_ID=demo-tandaiu-rules&& set EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true&& set EXPO_PUBLIC_FIREBASE_EMULATOR_HOST=127.0.0.1&& expo start --web --localhost",
-    "test:emulator:functional": "set EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true&& set EXPO_PUBLIC_FIREBASE_PROJECT_ID=demo-tandaiu-rules&& set EXPO_PUBLIC_FIREBASE_EMULATOR_HOST=127.0.0.1&& node --env-file=.env.development.local --test scripts/firebase-emulator.functional.test.cjs"
+    "test:emulator:functional": "set EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true&& set EXPO_PUBLIC_FIREBASE_PROJECT_ID=demo-tandaiu-rules&& set EXPO_PUBLIC_FIREBASE_EMULATOR_HOST=127.0.0.1&& node --env-file=.env.development.local --test scripts/firebase-emulator.functional.test.cjs",
+    "build:web": "expo export --platform web --clear"
   },
   "private": true
 }

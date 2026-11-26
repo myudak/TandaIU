@@ -1,3 +1,4 @@
+import '../lib/webAlertPolyfill';
 import { Comfortaa_700Bold } from '@expo-google-fonts/comfortaa/700Bold';
 import { NunitoSans_400Regular } from '@expo-google-fonts/nunito-sans/400Regular';
 import { NunitoSans_600SemiBold } from '@expo-google-fonts/nunito-sans/600SemiBold';
@@ -11,6 +12,8 @@ import AuthNavigationGate from '../features/auth/AuthNavigationGate';
 import { useNotificationNavigation } from '../hooks/useNotificationNavigation';
 import { useNotificationRegistration } from '../hooks/useNotificationRegistration';
 import NotificationRegistrationBanner from '../features/notification/NotificationRegistrationBanner';
+import DemoPanel from '../features/demo/DemoPanel';
+import { isLocalBackend } from '../lib/backendMode';
 import { colors, fonts } from '../theme';
 
 function NotificationRegistration() {
@@ -118,6 +121,7 @@ export default function RootLayout() {
             <Stack.Screen name="auth/register" options={{ headerShown: false }} />
           </Stack>
       </AuthNavigationGate>
+      {isLocalBackend ? <DemoPanel /> : null}
     </AuthProvider>
   );
 }

@@ -10,6 +10,7 @@ import * as FirebaseAuth from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 import { Platform } from 'react-native';
 import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
+import { isLocalBackend } from './backendMode';
 
 // Firebase's React Native runtime exports this API, but its shared types omit it.
 const getReactNativePersistence = (
@@ -28,7 +29,8 @@ const firebaseConfig = {
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
-const emulatorFlag = process.env.EXPO_PUBLIC_USE_FIREBASE_EMULATOR;
+// Mode client-only tidak memakai emulator maupun project Firebase sungguhan.
+const emulatorFlag = isLocalBackend ? undefined : process.env.EXPO_PUBLIC_USE_FIREBASE_EMULATOR;
 const productionFirebaseProjectId = 'presensi-praktikum-80d68';
 if (emulatorFlag && emulatorFlag !== 'true' && emulatorFlag !== 'false') {
   throw new Error('EXPO_PUBLIC_USE_FIREBASE_EMULATOR harus bernilai true atau false.');
@@ -40,7 +42,7 @@ if (emulatorFlag === 'false' && firebaseConfig.projectId !== productionFirebaseP
   );
 }
 
-if (!__DEV__) {
+if (!__DEV__ && !isLocalBackend) {
   if (emulatorFlag === 'true') {
     throw new Error('Firebase Emulator tidak boleh digunakan pada production build.');
   }

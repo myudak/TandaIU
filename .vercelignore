@@ -1,0 +1,6 @@
+functions/
+scripts/
+src/__tests__/
+.expo/
+dist/
+node_modules/

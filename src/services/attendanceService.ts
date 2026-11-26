@@ -15,6 +15,7 @@ import {
 import { initialAttendances } from '../data/attendances';
 import { initialSessions } from '../data/sessions';
 import { praktikans } from '../data/praktikans';
+import { isLocalBackend } from '../lib/backendMode';
 import type { CurrentUser } from '../lib/currentSession';
 import type { Attendance, MutationResult, PracticumSession } from '../types';
 import { measureAttendanceDistance, validateAttendancePosition } from '../utils/attendanceLocation';
@@ -198,7 +199,7 @@ export function checkEnrollmentEligibility(
  * Firebase reads EXPO_PUBLIC_* at build time, so the variables must be
  * referenced directly (no dynamic process.env[name] lookup).
  */
-export const isFirebaseConfigured = Boolean(
+export const isFirebaseConfigured = isLocalBackend || Boolean(
   process.env.EXPO_PUBLIC_FIREBASE_API_KEY &&
     process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID &&
     process.env.EXPO_PUBLIC_FIREBASE_APP_ID,

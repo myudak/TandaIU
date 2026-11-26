@@ -27,6 +27,24 @@ Status sesi bertransisi `terjadwal` → `dibuka` → `ditutup`. Presensi hanya d
 
 Pengajuan izin menyimpan alasan praktikan **tanpa** analisis sentimen. Setiap praktikan hanya dapat mengajukan **satu izin per sesi** (ID dokumen `permits/{sessionId}_{uid}`); pengajuan kedua untuk sesi yang sama ditolak, baik di UI maupun di security rules. Setelah sesi ditutup, praktikan dapat menulis **ulasan pasca-praktikum**; teks ulasan itulah yang dianalisis sentimennya **di perangkat** memakai model lokal. Asisten dapat menyetujui atau menolak izin, dan status izin langsung terlihat oleh praktikan.
 
+## Demo web tanpa backend (client-only)
+
+Build web secara default berjalan **sepenuhnya di browser**. Tidak ada Firebase, server, atau Cloud Functions:
+
+- `metro.config.js` mengarahkan semua import `firebase/app|auth|firestore|functions` ke `src/local-backend/`, yaitu implementasi lokal API Firebase yang menyimpan data di `localStorage`.
+- Seluruh layar, service (`src/services/*`), hook, dan transaksi business logic (validasi enrollment, jendela sesi, radius lab, QR, izin, ulasan + sentimen) berjalan **tanpa diubah**.
+- Data awal ada di `src/local-backend/seed.ts`. Semua akun demo memakai kata sandi `demo1234`.
+- Tombol **Demo** mengambang menyediakan login cepat, simulasi lokasi di laboratorium (agar presensi bisa dicoba dari mana saja), dan reset data.
+- Login disimpan per tab. Buka dua tab (Asprak & Praktikan) untuk melihat sinkronisasi realtime.
+- Security Rules Firestore tidak dijalankan di mode ini; yang berlaku hanya pemeriksaan di sisi klien.
+
+```bash
+npm run build:web   # expo export --platform web -> dist/
+npx vercel --prod   # deploy (konfigurasi di vercel.json)
+```
+
+Untuk kembali memakai Firebase asli, set `EXPO_PUBLIC_BACKEND=firebase` beserta variabel `EXPO_PUBLIC_FIREBASE_*`.
+
 ## Teknologi
 
 - **Expo SDK 58** / **React Native 0.88** / **React 19**
